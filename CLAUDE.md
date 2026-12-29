@@ -59,7 +59,7 @@ If `tools/.venv` or a `node_modules` folder is missing (every new cloud session)
 - Caption style (font, colour, position): long video follows R1 (Mark Manson, the main style): black cards, white bold text, orange highlights; Shorts R3 (main) or R5
 - Speaker on screen: as in R1: often hidden behind clips/text cards, sometimes on one side with a photo beside them
 - Clips (b-roll): full-screen over the speaker's voice, mainly as in R1
-- Logo: Booknock, top-right; files and colours in `brand-kit/brand.md`
+- Logo: only the Booknock logo, only in the top-right corner; files and colours in `brand-kit/brand.md`
 - Music and SFX: copyright-free only (CC0 / public domain); mood not decided
 - Intro / outro:
 - Never do:

@@ -10,8 +10,8 @@
 | `booknock-logo-corner.png` | Video ke upar-right kone mein, 230 px chauda, kinare se 40 px, 90% opacity |
 | `booknock-logo-original.jpg` | YouTube se liya original, 391x391 |
 
-Original chhota hai. Kone ke liye theek hai, par full-screen intro/outro mein dhundhla dikhega;
-uske liye user se badi file (PNG, 1000 px+) maangni hai.
+**User ka faisla:** logo sirf kone mein rahega, aur sirf Booknock ka logo lagega. Koi doosra logo ya
+watermark nahi, aur full-screen logo intro/outro nahi.
 
 ## Rang
 
