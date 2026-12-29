@@ -14,6 +14,7 @@ The user keeps their footage, assets and finished videos here, and Claude edits 
 | `skills/` | Reusable instructions: `skills/<name>/SKILL.md` |
 | `projects/` | Work in progress, one sub-folder per video |
 | `exports/` | Finished videos only |
+| `tools/` | Installed editing tools and their setup scripts |
 
 Each folder's `README.md` has its naming rules.
 
@@ -25,6 +26,24 @@ Each folder's `README.md` has its naming rules.
 4. Edit with `ffmpeg` or scripts saved in the project folder, so the edit can be repeated.
 5. Render a draft into the project folder and check it: watch for wrong cuts, audio sync, and caption errors.
 6. Once the user approves, put the final in `exports/` as `topic-name_format_v1.mp4`. Never overwrite an older version.
+
+## Tools
+
+If `tools/.venv` or a `node_modules` folder is missing (every new cloud session), run `bash tools/setup.sh`. `bash tools/check.sh` tests everything.
+
+| Need | Command (from the main folder) |
+| --- | --- |
+| Cut, join, mix, convert | `ffmpeg` |
+| Captions / transcript | `tools/.venv/bin/whisper FILE --model small --language LANG --fp16 False --output_format srt --output_dir projects/NAME` |
+| Find SFX or music | `python3 tools/media.py search sfx "whoosh"` (or `music`), then `get sfx ID` |
+| Download a video | `tools/.venv/bin/yt-dlp --config-locations tools/yt-dlp.conf URL` |
+| Animated titles, React | Remotion: copy `tools/remotion` (without `node_modules`) into the project folder, `npm ci` |
+| Animated titles, HTML | HyperFrames: copy `tools/hyperframes` the same way; read its `AGENTS.md` first |
+
+- Whisper: `base` is quick but rough. Use `small` or larger for real captions, especially in Hindi and other non-English languages, and proofread names.
+- `media.py get` logs each file in `assets/CREDITS.md`. Put the credit lines for "by" (attribution) licences in the video description.
+- Remotion in the cloud: add `--browser-executable` as `tools/check.sh` does.
+- `yt-dlp` is only for videos the user owns or has permission to use.
 
 ## How I like my videos edited
 

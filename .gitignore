@@ -1,0 +1,8 @@
+# Rebuilt by tools/setup.sh
+node_modules/
+.venv/
+__pycache__/
+# Test output and secrets
+tools/test-output/
+.env
+tools/hyperframes/.hyperframes/
