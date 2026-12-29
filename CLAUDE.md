@@ -41,7 +41,7 @@ If `tools/.venv` or a `node_modules` folder is missing (every new cloud session)
 | Animated titles, HTML | HyperFrames: copy `tools/hyperframes` the same way; read its `AGENTS.md` first |
 
 - Whisper: `base` is quick but rough. Use `small` or larger for real captions, especially in Hindi and other non-English languages, and proofread names.
-- `media.py get` logs each file in `assets/CREDITS.md`. Put the credit lines for "by" (attribution) licences in the video description.
+- `media.py get` logs each file in `assets/CREDITS.md`. It only downloads CC0 / public-domain files.
 - Remotion in the cloud: add `--browser-executable` as `tools/check.sh` does.
 - `yt-dlp` is only for videos the user owns or has permission to use.
 
@@ -53,13 +53,14 @@ If `tools/.venv` or a `node_modules` folder is missing (every new cloud session)
 
 - Type of videos and audience: book reviews (audience not decided)
 - Main platform (YouTube, Shorts, Reels, WhatsApp...): long videos and Shorts, both in the style guide
-- Usual length:
+- Usual length: long videos 20 minutes at most
 - Language of speech and captions: speaks Hindi; captions in Hinglish (Hindi in Roman letters)
 - Pace (calm / medium / fast cuts):
 - Caption style (font, colour, position): long video follows R1 (Mark Manson, the main style): black cards, white bold text, orange highlights; Shorts R3 (main) or R5
 - Speaker on screen: as in R1: often hidden behind clips/text cards, sometimes on one side with a photo beside them
 - Clips (b-roll): full-screen over the speaker's voice, mainly as in R1
-- Music (mood, or none):
+- Logo: Booknock, top-right; files and colours in `brand-kit/brand.md`
+- Music and SFX: copyright-free only (CC0 / public domain); mood not decided
 - Intro / outro:
 - Never do:
 

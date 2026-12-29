@@ -13,7 +13,7 @@ Use the same --source for "get" as for "search".
   openverse  Sounds, music and images. No account needed, but it can refuse for
              hours on a shared connection; OPENVERSE_TOKEN lifts that.
   commons    Wikimedia Commons. No account needed; same shared-connection limits.
-Results are limited to licences that allow commercial use and editing.
+Only CC0 / public domain results are used: no copyright, no credit needed.
 Each download is logged with its credit line in assets/CREDITS.md.
 """
 import argparse, html, json, os, re, sys, urllib.error, urllib.parse, urllib.request
@@ -85,7 +85,7 @@ def commons(params):
         meta = {k: html.unescape(re.sub(r"<[^>]+>", "", str(v["value"]))).strip()
                 for k, v in info.get("extmetadata", {}).items()}
         lic = meta.get("LicenseShortName", "")
-        if not re.match(r"(cc0|public domain|pd|cc by(-sa)? )", lic, re.I):
+        if not re.match(r"(cc0|public domain|pd\b)", lic, re.I):
             continue
         name, _, ext = p["title"].removeprefix("File:").rpartition(".")
         items.append({"id": str(p["pageid"]), "title": name, "seconds": info.get("duration") or 0,
@@ -99,14 +99,14 @@ def search(kind, query, source, limit):
     if source == "freesound":
         q = urllib.parse.urlencode({
             "query": query, "page_size": limit,
-            "filter": 'license:("Creative Commons 0" OR "Attribution")',
+            "filter": 'license:"Creative Commons 0"',
             "fields": "id,name,username,license,duration,previews"})
         return [fs_item(s) for s in get_json(f"{FREESOUND}/search/text/?{q}", fs_headers())["results"]]
     if source == "commons":
         words = query + {"sfx": " filetype:audio", "music": " music filetype:audio",
                          "images": " filetype:bitmap"}[kind]
         return commons({"generator": "search", "gsrsearch": words, "gsrnamespace": 6, "gsrlimit": limit})
-    params = {"q": query, "page_size": limit, "license_type": "commercial,modification"}
+    params = {"q": query, "page_size": limit, "license": "cc0,pdm"}
     if kind == "sfx":
         params["source"] = "freesound"  # its clips are often missing a category
     elif kind == "music":
@@ -126,6 +126,8 @@ def get(kind, ident, source):
     else:
         path = "images" if kind == "images" else "audio"
         item = ov_item(get_json(f"{OPENVERSE}/{path}/{urllib.parse.quote(ident)}/", ov_headers()))
+    if not re.search(r"cc0|zero|publicdomain|public domain|pdm|\bpd\b", item["license"], re.I):
+        sys.exit(f"Not downloaded: licence is {item['license']}, not CC0 / public domain")
     slug = re.sub(r"[^a-z0-9]+", "-", item["title"].lower()).strip("-")[:50] or "untitled"
     with fetch(item["url"]) as r:
         ctype = r.headers.get_content_type()
@@ -137,7 +139,7 @@ def get(kind, ident, source):
         dest.write_bytes(r.read())
     credits = ASSETS / "CREDITS.md"
     if not credits.exists():
-        credits.write_text("# Credits\n\nAdd these to the video description when the licence asks for credit.\n\n")
+        credits.write_text("# Sources\n\nWhere each file came from. All are CC0 / public domain, so credit is optional.\n\n")
     line = f"- `{dest.relative_to(ASSETS)}`: {' '.join(item['credit'].split())} - {item['page']}\n"
     if line not in credits.read_text():
         with credits.open("a") as f:

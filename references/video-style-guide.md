@@ -95,8 +95,21 @@ hai, kaale cards par nahi.
 - **R2:** cream card par kaala serif text; blur background par book cover; black & white clips.
 - **R4:** speaker ke side mein chhoti photo aur naam.
 - **R6:** speaker ke apne clips, jaise book padhte hue. Book review ke liye bahut kaam ke.
-- Upar-left mein naam/logo (R2, R4). Wahan number badge ho to logo upar-right mein (suggestion).
+- Upar mein naam/logo poore video mein (R2, R4). Booknock logo upar-**right** mein, kyunki number badge
+  upar-left mein hai. Size aur file: `brand-kit/brand.md`.
 - Ek video mein R1 ke kaale-orange cards aur R2 ke cream cards nahi milana (suggestion).
+
+## Music, SFX aur lambai
+
+- **Sirf copyright-free (CC0 / public domain) music aur sound.** `tools/media.py` sirf wahi download karta hai
+  aur har file ka source `assets/CREDITS.md` mein likhta hai.
+- Video **zyada se zyada 20 minute**. Lamba ho to kaatne ki jagah user ko batana.
+- Neeche ki baatein suggestion hain, R1 se nahi li gayi:
+  - Music poore video mein halka, awaaz se lagbhag 20 dB neeche; quote card par thoda aur halka.
+  - Lambe video mein 2-4 track, naya hissa shuru hone par badalna.
+  - Whoosh: book card. Pop: label, badge, list ka point. Page turn: nayi book ya chapter. Boom: quote card, kabhi-kabhi.
+  - Door knock: Booknock ki pehchaan, sirf shuru mein ek baar.
+  - Har cut par sound nahi.
 
 ## Thumbnail
 
@@ -121,6 +134,5 @@ hai, kaale cards par nahi.
 
 ## Abhi tay nahi hai
 
-- Music aur SFX
-- User ka naam/logo. Highlight rang orange hi rahe ya user ka apna rang?
+- Highlight rang orange hi rahe ya logo wala peach?
 - Animation ki exact speed (preview frames se pata nahi chalti)
