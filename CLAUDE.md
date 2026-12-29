@@ -47,14 +47,18 @@ If `tools/.venv` or a `node_modules` folder is missing (every new cloud session)
 
 ## How I like my videos edited
 
+**Before any edit, read `references/video-style-guide.md`.** It holds the styles taken from the user's 6 reference videos.
+
 **My preferences** (blank = not decided yet; ask if it matters for the video, then fill in the answer here):
 
 - Type of videos and audience:
-- Main platform (YouTube, Shorts, Reels, WhatsApp...):
+- Main platform (YouTube, Shorts, Reels, WhatsApp...): long videos and Shorts, both in the style guide
 - Usual length:
-- Language of speech and captions:
+- Language of speech and captions: makes Hindi videos (style R4); caption language not decided, so ask
 - Pace (calm / medium / fast cuts):
-- Caption style (font, colour, position):
+- Caption style (font, colour, position): long video R2 text cards + R4 subtitles; Shorts R3 (main) or R5
+- Speaker on screen: sometimes hidden behind clips/text cards, sometimes moved to one side
+- Clips (b-roll): full-screen over the speaker's voice, as in R1, R2 and R6
 - Music (mood, or none):
 - Intro / outro:
 - Never do:
