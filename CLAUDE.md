@@ -51,14 +51,14 @@ If `tools/.venv` or a `node_modules` folder is missing (every new cloud session)
 
 **My preferences** (blank = not decided yet; ask if it matters for the video, then fill in the answer here):
 
-- Type of videos and audience:
+- Type of videos and audience: book reviews (audience not decided)
 - Main platform (YouTube, Shorts, Reels, WhatsApp...): long videos and Shorts, both in the style guide
 - Usual length:
-- Language of speech and captions: makes Hindi videos (style R4); caption language not decided, so ask
+- Language of speech and captions: speaks Hindi; captions in Hinglish (Hindi in Roman letters)
 - Pace (calm / medium / fast cuts):
-- Caption style (font, colour, position): long video R2 text cards + R4 subtitles; Shorts R3 (main) or R5
-- Speaker on screen: sometimes hidden behind clips/text cards, sometimes moved to one side
-- Clips (b-roll): full-screen over the speaker's voice, as in R1, R2 and R6
+- Caption style (font, colour, position): long video follows R1 (Mark Manson, the main style): black cards, white bold text, orange highlights; Shorts R3 (main) or R5
+- Speaker on screen: as in R1: often hidden behind clips/text cards, sometimes on one side with a photo beside them
+- Clips (b-roll): full-screen over the speaker's voice, mainly as in R1
 - Music (mood, or none):
 - Intro / outro:
 - Never do:
